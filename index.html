@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoelo men's shoes</title>
+<meta name="description" content="Shoelo, a demo men's shoe store with live auctions.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="promo" id="promo" aria-live="polite">
+  <button class="promo-nav" id="promoPrev" aria-label="Previous message">&#8249;</button>
+  <p id="promoText">Free shipping on orders over $150</p>
+  <button class="promo-nav" id="promoNext" aria-label="Next message">&#8250;</button>
+</div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="logo" href="#home" aria-label="Shoelo home">SHOELO</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#shop-new">New arrivals</a>
+      <div class="has-mega">
+        <a href="#shop-all">Shoes</a>
+        <div class="mega">
+          <div>
+            <h4>Shop by category</h4>
+            <a href="#shop-all">Shop all</a>
+            <a href="#shop-sneakers">Sneakers</a>
+            <a href="#shop-boots">Boots</a>
+            <a href="#shop-loafers">Loafers</a>
+            <a href="#shop-dress">Dress shoes</a>
+            <a href="#shop-sandals">Sandals &amp; slides</a>
+          </div>
+          <div>
+            <h4>Shop by edit</h4>
+            <a href="#shop-new">New arrivals</a>
+            <a href="#shop-best">Best sellers</a>
+            <a href="#shop-sale">Sale</a>
+            <a href="#auctions">Live auctions</a>
+            <a href="#shop-brown">The brown edit</a>
+            <a href="#shop-black">All black</a>
+          </div>
+          <a class="mega-pic" href="#shop-loafers">
+            <img src="img/he5.jpg" alt="Man in a tailored suit and brown loafers">
+            <span>The loafer shop</span>
+          </a>
+        </div>
+      </div>
+      <a class="cat-link" href="#shop-sneakers">Sneakers</a>
+      <a class="cat-link" href="#shop-boots">Boots</a>
+      <a class="cat-link" href="#shop-loafers">Loafers</a>
+      <a class="cat-link" href="#shop-dress">Dress</a>
+      <a href="#auctions" class="auction-link"><i class="live-dot"></i>Auctions</a>
+      <a href="#shop-sale" class="sale-link">Sale</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="icon-btn" href="#wishlist" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <b class="count" id="wishCount" hidden>0</b>
+      </a>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <b class="count" id="cartCount" hidden>0</b>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view" id="view-home"></section>
+  <section class="view" id="view-shop" hidden></section>
+  <section class="view" id="view-product" hidden></section>
+  <section class="view" id="view-wishlist" hidden></section>
+  <section class="view" id="view-auctions" hidden></section>
+  <section class="view" id="view-auction" hidden></section>
+
+  <section class="view" id="view-checkout" hidden>
+    <div class="wrap checkout">
+      <form id="checkoutForm" class="co-form" novalidate>
+        <h1>Checkout</h1>
+        <p class="note">Demo store. No payment is taken and no order is sent.</p>
+        <fieldset>
+          <legend>Contact</legend>
+          <label for="coEmail">Email</label>
+          <input id="coEmail" name="email" type="email" autocomplete="email" required>
+          <label class="check"><input id="coNews" type="checkbox"> Email me about new drops and offers</label>
+        </fieldset>
+        <fieldset>
+          <legend>Delivery address</legend>
+          <div class="row2">
+            <div><label for="coFirst">First name</label><input id="coFirst" autocomplete="given-name" required></div>
+            <div><label for="coLast">Last name</label><input id="coLast" autocomplete="family-name" required></div>
+          </div>
+          <label for="coAddr">Address</label>
+          <input id="coAddr" autocomplete="address-line1" required>
+          <div class="row3">
+            <div><label for="coCity">City</label><input id="coCity" autocomplete="address-level2" required></div>
+            <div><label for="coState">State</label><input id="coState" autocomplete="address-level1"></div>
+            <div><label for="coZip">ZIP</label><input id="coZip" autocomplete="postal-code" required></div>
+          </div>
+          <label for="coPhone">Phone</label>
+          <input id="coPhone" type="tel" autocomplete="tel">
+        </fieldset>
+        <fieldset>
+          <legend>Shipping method</legend>
+          <label class="radio"><input type="radio" name="ship" id="shipStd" value="std" checked> <span>Standard, 3 to 5 business days</span> <b id="shipStdPrice">Free</b></label>
+          <label class="radio"><input type="radio" name="ship" id="shipExp" value="exp"> <span>Express, 1 to 2 business days</span> <b>$18.00</b></label>
+        </fieldset>
+        <fieldset>
+          <legend>Payment</legend>
+          <p class="pay-note">The live store would take card, Apple Pay and Shop Pay here through the payment provider. This demo skips payment.</p>
+        </fieldset>
+        <button class="btn block" type="submit">Place demo order</button>
+        <p class="form-err" id="coErr" hidden>Please fill in the highlighted fields.</p>
+      </form>
+      <aside class="co-sum" id="coSummary"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-thanks" hidden>
+    <div class="wrap thanks">
+      <svg viewBox="0 0 48 48" class="tick"><circle cx="24" cy="24" r="22"/><path d="m14 25 7 7 13-15"/></svg>
+      <h1>Thanks, your demo order is placed</h1>
+      <p id="thanksText">Order number SH-10000. In the live store a confirmation email would go out now.</p>
+      <a class="btn" href="#home">Keep shopping</a>
+    </div>
+  </section>
+</main>
+
+<section class="perks band" aria-label="Store services">
+  <div class="perks-in">
+    <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Free shipping</b><span>On orders over $150</span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg><b>Free returns</b><span>Within 30 days</span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Store finder</b><span>Try them on in person</span></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M3 12h18M12 8v12M12 8s-1-5-4-5-3 5 4 5zm0 0s1-5 4-5 3 5-4 5z"/></svg><b>Gift cards</b><span>Sent by email</span></div>
+  </div>
+</section>
+
+<footer class="foot band">
+  <div class="foot-in">
+    <div class="news">
+      <h3>Get first access to new drops</h3>
+      <p>Join the list for launches, restocks and members-only sales.</p>
+      <form id="newsForm" class="news-form">
+        <label for="newsEmail" class="sr">Email address</label>
+        <input id="newsEmail" type="email" placeholder="Email address" autocomplete="email">
+        <button class="btn light" type="submit">Sign up</button>
+      </form>
+      <p class="news-msg" id="newsMsg" hidden>You're on the list. (Demo, nothing was sent.)</p>
+    </div>
+    <div class="links">
+      <div><h4>Shop</h4><a href="#shop-new">New arrivals</a><a href="#shop-sneakers">Sneakers</a><a href="#shop-boots">Boots</a><a href="#shop-loafers">Loafers</a><a href="#shop-sale">Sale</a><a href="#auctions">Live auctions</a></div>
+      <div><h4>Help</h4><a href="#home">Shipping</a><a href="#home">Returns &amp; exchanges</a><a href="#home">Size guide</a><a href="#home">Track my order</a><a href="#home">Contact us</a></div>
+      <div><h4>Company</h4><a href="#home">About us</a><a href="#home">Stores</a><a href="#home">Careers</a><a href="#home">Gift cards</a></div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span class="logo small">SHOELO</span>
+    <span>Demo storefront by Yammtech. Brand name and products are placeholders. Photos from Unsplash.</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your bag <span id="cartItemsLabel"></span></h2>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ship-bar" id="shipBar"></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="search" id="search" hidden>
+  <div class="search-in">
+    <label for="searchInput" class="sr">Search products</label>
+    <input id="searchInput" type="search" placeholder="Search boots, loafers, sneakers..." autocomplete="off">
+    <button class="icon-btn" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="search-res" id="searchRes"></div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="auctions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
