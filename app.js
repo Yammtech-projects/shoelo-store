@@ -62,7 +62,7 @@ for (const k in CATS) EDITS[k] = {name:CATS[k].name, blurb:CATS[k].blurb, f:p=>p
 const $ = id => document.getElementById(id);
 const money = n => 'PKR\u00a0' + Math.round(n).toLocaleString('en-US');
 const img = p => `img/${p.id}.jpg`;
-const FREE = 15000, SHIP = 300, EXPRESS = 700; // delivery: free from FREE upwards
+const FREE = 3000, SHIP = 300, EXPRESS = 700; // delivery: free from FREE upwards
 const cost = p => p.sale || p.price;
 const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -125,7 +125,7 @@ function renderHome(){
 
   <div class="strip"><div class="run"><div>${strip}</div><div aria-hidden="true" inert>${strip}</div></div></div>
 
-  <div class="sec tight"><div class="sec-head"><div><h2>Know your kicks</h2><p>Four conditions, so there is a pair for every budget.</p></div></div><div class="boxes">${boxes}</div></div>
+  <div class="sec tight" id="kicks"><div class="sec-head"><div><h2>Know your kicks</h2><p>Four conditions, so there is a pair for every budget.</p></div></div><div class="boxes">${boxes}</div></div>
 
   <div id="homeAuctions">${Auctions.homeHTML()}</div>
 
@@ -142,7 +142,7 @@ function renderHome(){
   <div class="perks">
     <div><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6M8 10.5l2 2 3.2-3.6"/></svg><h3>Every pair checked</h3><p>We look over each pair and tell you its condition before it goes on sale.</p></div>
     <div><svg viewBox="0 0 24 24"><path d="m14 4 6 6M12 6l6 6M10 8l6 6 2-2-6-6zM12.500 11.500 4 20M13 21h8"/></svg><h3>Fair auctions</h3><p>A late bid adds time to the clock, so nobody can snatch a pair in the last second.</p></div>
-    <div><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/></svg><h3>Free shipping</h3><p>On orders over ${money(FREE)}. Standard delivery takes 3 to 5 business days.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/></svg><h3>Free delivery</h3><p>On orders above ${money(FREE)}. Standard delivery takes 3 to 5 business days.</p></div>
     <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200"/><path d="M4 4v5h5"/></svg><h3>Easy returns</h3><p>Send unworn pairs back within 30 days for free.</p></div>
   </div>`;
   drawDrops();
@@ -262,12 +262,12 @@ function renderProduct(id){
         <button class="btn" id="addBtn" type="button">Add to bag, ${money(cost(p))}</button>
         <button class="heart ${on ? 'on' : ''}" data-wish="${p.id}" aria-label="${on ? 'Remove from' : 'Add to'} wishlist" aria-pressed="${on}">${icon.heart}</button>
       </div>
-      <div class="ship-note"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Free shipping over ${money(FREE)} and free 30-day returns</div>
+      <div class="ship-note"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Free delivery above ${money(FREE)} and free 30-day returns</div>
       <div class="acc">
         <details open><summary>Details</summary><p>${detail(p)}</p></details>
         <details><summary>Materials and care</summary><ul><li>Upper: ${p.cat === 'sneakers' ? 'leather and textile' : p.cat === 'sandals' ? 'moulded rubber and synthetic' : 'full-grain leather or suede'}</li><li>Lining: ${p.cat === 'sandals' ? 'none' : 'leather'}</li><li>Sole: ${p.cat === 'dress' ? 'leather with rubber heel cap' : 'rubber'}</li><li>Wipe clean; use a suede brush on suede.</li></ul></details>
         <details id="sizeDetails"><summary>Size and fit</summary><p>True to size. Between sizes? Go half a size down in loafers and half a size up in boots.</p></details>
-        <details><summary>Shipping and returns</summary><p>Standard shipping is free over ${money(FREE)} and takes 3 to 5 business days. Express takes 1 to 2. Return unworn pairs within 30 days for free.</p></details>
+        <details><summary>Shipping and returns</summary><p>Standard delivery is free above ${money(FREE)} and takes 3 to 5 business days. Express takes 1 to 2. Return unworn pairs within 30 days for free.</p></details>
       </div>
     </div>
   </div>
@@ -356,8 +356,8 @@ function lineHTML(l, i, compact){
 function drawCart(){
   const s = sub(), n = qtyTotal();
   $('cartItemsLabel').textContent = n ? `(${n})` : '';
-  $('shipBar').innerHTML = s >= FREE ? `<b>You've unlocked free shipping.</b><div class="meter"><i style="width:100%"></i></div>` :
-    `You're <b>${money(FREE - s)}</b> away from free shipping<div class="meter"><i style="width:${Math.min(100, s / FREE * 100)}%"></i></div>`;
+  $('shipBar').innerHTML = s >= FREE ? `<b>You've unlocked free delivery.</b><div class="meter"><i style="width:100%"></i></div>` :
+    `You're <b>${money(FREE - s)}</b> away from free delivery<div class="meter"><i style="width:${Math.min(100, s / FREE * 100)}%"></i></div>`;
   $('cartBody').innerHTML = cart.length ? cart.map((l, i) => lineHTML(l, i)).join('') :
     `<div class="drawer-empty"><p>Your bag is empty.</p><a class="btn" href="#shop-new" data-close>Shop new arrivals</a></div>`;
   $('cartFoot').innerHTML = cart.length ? `<div class="tot"><span>Subtotal</span><span>${money(s)}</span></div><p>Shipping is worked out at checkout.</p><a class="btn block" href="#checkout" data-close>Checkout</a>` : '';
@@ -383,7 +383,7 @@ $('cartBtn').onclick = openCart;
 $('cartClose').onclick = closeCart;
 $('cart').addEventListener('click', ev => { if (ev.target.closest('[data-close]')) closeCart(); });
 $('burger').onclick = () => $('nav').classList.contains('open') ? closeNav() : openNav();
-$('nav').addEventListener('click', ev => { if (ev.target.closest('a')) closeNav(); });
+$('nav').addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; closeNav(); if (a.getAttribute('href') === location.hash) route(); });
 $('scrim').onclick = () => { closeCart(); closeNav(); };
 
 /* search */
@@ -470,6 +470,7 @@ function route(){
   document.body.dataset.view = view;
   closeNav(); closeSearch();
   scrollTo(0, 0);
+  if (h === 'conditions') $('kicks').scrollIntoView();
 }
 addEventListener('hashchange', route);
 counts(); drawCart(); route();

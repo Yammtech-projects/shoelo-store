@@ -230,7 +230,7 @@ const Auctions = (() => {
     document.querySelectorAll('.view:not([hidden]) [data-cd]').forEach(e => {
       const ms = +e.dataset.cd - Date.now(); e.textContent = left(ms); e.classList.toggle('soon', ms < HOUR); if (ms <= 0) expired = true;
     });
-    if (expired) { if (location.hash === '#auctions') renderList(); else if (!location.hash || location.hash === '#home') $('homeAuctions').innerHTML = homeHTML(); }
+    if (expired) { if (location.hash === '#auctions') renderList(); else if (!location.hash || ['#home', '#conditions'].includes(location.hash)) $('homeAuctions').innerHTML = homeHTML(); }
     const a = byAuc[location.hash.slice(3)];
     if (location.hash.startsWith('#a-') && a && $('aTime')) {
       const st = state(a);
