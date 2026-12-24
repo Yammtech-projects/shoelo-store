@@ -119,7 +119,7 @@ function renderHome(){
   const range = c => { const v = P.filter(p => p.cond === c).map(cost); return `${money(Math.min(...v))} to ${money(Math.max(...v))}`; };
   const boxes = BOX.map(([k, i, pos, title, text]) => `<a href="#shop-${COND[k].key}"><div class="pic"><img src="img/${i}.jpg" alt="" style="object-position:${pos}"></div><div class="box-info"><span class="cond">${COND[k].name}</span><h3>${title}</h3><p>${text}</p><b>${range(k)}</b></div></a>`).join('');
   const tiles = [['loafers','home/loafers','50% 70%'],['boots','home/boots','50% 85%'],['sneakers','home/sneakers','92% 100%'],['dress','home/dress','30% 100%'],['sandals','sl1','50% 50%']]
-    .map(([k, i, pos], n) => `<a class="tile ${n < 2 ? 'big' : ''}" href="#shop-${k}"><img src="img/${i}.jpg" alt="" loading="lazy" style="object-position:${pos}"><b>Shop ${CATS[k].name}</b></a>`).join('');
+    .map(([k, i, pos]) => `<a class="tile" href="#shop-${k}"><img src="img/${i}.jpg" alt="" loading="lazy" style="object-position:${pos}"><b>Shop ${k === 'dress' ? 'dress shoes' : k}</b></a>`).join('');
   $('view-home').innerHTML = `
   ${Hero.html()}
 
