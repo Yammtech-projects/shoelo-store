@@ -1,12 +1,12 @@
 /* 3D hero. The section is taller than the screen and its content is pinned, so scrolling turns the shoes.
-   Each shoe is a cut-out photo (img/hero/<id>.webp) turned in 3D space on a platform. The photo itself is never bent. */
+   Each shoe is a cut-out photo (img/hero/<id>.webp) turned in 3D space. The studio wall takes the colour in `tone`. The photo itself is never bent. */
 const Hero = (() => {
   const TOP = [
-    {id:'bo4', line:'Hand-burnished leather on a stacked, stitched sole.'},
-    {id:'sn1', line:'Suede, mesh and leather panels on a chunky, cushioned sole.'},
-    {id:'lo4', line:'Polished cognac leather with a brass horsebit.'},
-    {id:'sn4', line:'Soft white leather and tan panels. Goes with everything.'},
-    {id:'bo2', line:'Italian-style suede with easy pull-on sides.'}
+    {id:'bo4', tone:'#566a73', line:'Hand-burnished leather on a stacked, stitched sole.'},
+    {id:'sn1', tone:'#5c1420', line:'Suede, mesh and leather panels on a chunky, cushioned sole.'},
+    {id:'lo4', tone:'#565d49', line:'Polished cognac leather with a brass horsebit.'},
+    {id:'sn4', tone:'#2f4b50', line:'Soft white leather and tan panels. Goes with everything.'},
+    {id:'bo2', tone:'#3c4756', line:'Italian-style suede with easy pull-on sides.'}
   ];
   const N = TOP.length;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,23 +23,22 @@ const Hero = (() => {
         <h2>${p.name}</h2>
         <p class="h3-line">${t.line}</p>
         <div class="h3-price">${priceHTML(p)} ${condBadge(p.cond)}</div>
-        <div class="ctas"><a class="btn" href="#p-${p.id}">Shop this pair</a>${a ? `<a class="btn ghost" href="#a-${a.id}">Bid from ${money(a.min)}</a>` : ''}</div>
+        <div class="ctas"><a class="btn light" href="#p-${p.id}">Shop this pair</a>${a ? `<a class="btn outline" href="#a-${a.id}">Bid from ${money(a.min)}</a>` : ''}</div>
       </div>`;
     }).join('');
     return `<section class="h3" id="hero3d" aria-label="Our top shoes" style="--n:${N}">
       <div class="h3-pin">
-        <div class="h3-glow"></div><div class="h3-word" aria-hidden="true"></div><div class="h3-floor"><i></i></div><div class="h3-shadow"></div>
+        <div class="h3-room"></div><div class="h3-shadow"></div>
         <div class="h3-shoes" aria-hidden="true">${TOP.map(t => `<img src="img/hero/${t.id}.webp" alt="" draggable="false">`).join('')}</div>
         <div class="h3-copy">
           <div class="h3-panel" data-k="0">
-            <p class="pill-live"><i class="live-dot"></i>${Auctions.liveCount()} auctions live now</p>
+            <p class="h3-rank"><i class="live-dot"></i>${Auctions.liveCount()} auctions live now</p>
             <h1>Great shoes. <em>Your price.</em></h1>
             <p class="h3-line">Brand new, pre-loved, factory leftovers and store returns. Buy a pair now, or bid on a one-off.</p>
-            <div class="ctas"><a class="btn" href="#shop-all">Shop now</a><a class="btn ghost" href="#auctions">Live auctions</a></div>
-            <div class="h3-stats"><div><b>${P.length}</b><span>Styles</span></div><div><b>${Object.keys(COND).length}</b><span>Conditions</span></div><div><b>30</b><span>Day returns</span></div></div>
+            <div class="ctas"><a class="btn light" href="#shop-all">Shop now</a><a class="btn light" href="#auctions">Live auctions</a></div>
           </div>${panels}
         </div>
-        <div class="h3-dots" role="group" aria-label="Jump to a top shoe">${TOP.map((t, i) => `<button type="button" data-k="${i + 1}" aria-label="${byId[t.id].name}">${i + 1}</button>`).join('')}</div>
+        <div class="h3-dots" role="group" aria-label="Jump to a top shoe">${TOP.map((t, i) => `<button type="button" data-k="${i + 1}" aria-label="${byId[t.id].name}"><i></i></button>`).join('')}</div>
         <p class="h3-hint" aria-hidden="true">Scroll to see our top ${N}</p>
       </div>
     </section>`;
@@ -60,7 +59,7 @@ const Hero = (() => {
     root.querySelectorAll('.h3-panel').forEach(e => { const on = +e.dataset.k === k; e.classList.toggle('on', on); e.inert = !on; });
     root.querySelectorAll('.h3-dots button').forEach(e => { const on = +e.dataset.k === k; e.classList.toggle('on', on); on ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'); });
     root.classList.toggle('moved', k > 0);
-    root.querySelector('.h3-word').textContent = CATS[byId[TOP[Math.max(0, k - 1)].id].cat].name.split(' ')[0];
+    pin.style.setProperty('--tone', TOP[Math.max(0, k - 1)].tone);
   }
 
   /* ---------- drawing ---------- */
@@ -80,8 +79,6 @@ const Hero = (() => {
     if (!calm.matches) { const goal = dwell(raw()); shown += (goal - shown) * .16; if (Math.abs(goal - shown) < .0005) shown = goal; }
     px += (mx - px) * .07; py += (my - py) * .07;
     setActive(Math.round(shown));
-    root.style.setProperty('--turn', shown.toFixed(3));
-    root.style.setProperty('--px', px.toFixed(3)); root.style.setProperty('--py', py.toFixed(3));
     root.style.setProperty('--sh', Math.max(...TOP.map((_, i) => pose(i, time).fade)).toFixed(3));
     draw(time);
     if (calm.matches) { running = false; return; }

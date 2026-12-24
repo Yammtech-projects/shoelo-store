@@ -18,33 +18,33 @@ const COND = {
 };
 const condBadge = c => `<span class="cond ${c}">${COND[c].name}</span>`;
 const P = [
-  {id:'sn1',cond:'new',cat:'sneakers',name:'Volt Runner',price:120,colors:['White','Orange'],tag:'Best seller'},
-  {id:'sn2',cond:'return',cat:'sneakers',name:'Court Classic',price:95,colors:['White','Cream'],tag:'Best seller'},
-  {id:'sn4',cond:'new',cat:'sneakers',name:'Mesa Low Sneaker',price:110,colors:['White','Tan'],tag:'Best seller'},
-  {id:'sn6',cond:'leftover',cat:'sneakers',name:'Flow Knit Slip-On',price:85,sale:65,colors:['Olive','Black'],tag:'New'},
-  {id:'bo1',cond:'new',cat:'boots',name:'Harlan Lace-Up Boot',price:185,colors:['Black','Brown'],tag:'Best seller'},
-  {id:'bo2',cond:'return',cat:'boots',name:'Arlo Suede Chelsea',price:165,colors:['Tan','Black'],tag:'Best seller'},
-  {id:'bo3',cond:'preloved',cat:'boots',name:'Ridge Trail Boot',price:175,colors:['Olive','Brown']},
-  {id:'bo4',cond:'new',cat:'boots',name:'Wexford Brogue Boot',price:210,colors:['Cognac'],tag:'Best seller'},
-  {id:'bo6',cond:'preloved',cat:'boots',name:'Ranger Work Boot',price:160,sale:120,colors:['Brown']},
-  {id:'lo1',cond:'new',cat:'loafers',name:'Milan Penny Loafer',price:140,colors:['Black','Brown'],tag:'Best seller'},
-  {id:'lo2',cond:'new',cat:'loafers',name:'Velvet Smoking Slipper',price:150,colors:['Black'],tag:'New'},
-  {id:'lo3',cond:'leftover',cat:'loafers',name:'Riviera Woven Loafer',price:135,colors:['Black','Tan']},
-  {id:'lo4',cond:'new',cat:'loafers',name:'Siena Horsebit Loafer',price:160,colors:['Cognac','Black'],tag:'Best seller'},
-  {id:'lo5',cond:'new',cat:'loafers',name:'Capri Suede Bit Loafer',price:155,colors:['Tan'],tag:'New'},
-  {id:'lo6',cond:'return',cat:'loafers',name:'Hudson Penny Loafer',price:145,colors:['Brown','Black']},
-  {id:'lo7',cond:'preloved',cat:'loafers',name:'Soho Suede Driver',price:120,sale:89,colors:['Tan','Navy']},
-  {id:'dr1',cond:'new',cat:'dress',name:'Kingsley Oxford',price:175,colors:['Cognac','Black'],tag:'Best seller'},
-  {id:'dr2',cond:'return',cat:'dress',name:'Marlow Derby',price:150,colors:['Navy','Black']},
-  {id:'dr3',cond:'new',cat:'dress',name:'Ashford Wingtip',price:190,colors:['Brown'],tag:'New'},
-  {id:'dr4',cond:'preloved',cat:'dress',name:'Belmont Wingtip Oxford',price:185,colors:['Tan','Brown']},
-  {id:'dr5',cond:'leftover',cat:'dress',name:'Carter Cap-Toe',price:165,colors:['Brown','Black']},
-  {id:'dr6',cond:'preloved',cat:'dress',name:'Ellis Plain-Toe Derby',price:155,sale:115,colors:['Brown']},
-  {id:'dr7',cond:'leftover',cat:'dress',name:'Preston Derby',price:160,colors:['Cognac','Brown']},
-  {id:'sl1',cond:'new',cat:'sandals',name:'Coast Strap Slide',price:65,colors:['Black'],tag:'New'},
-  {id:'sl3',cond:'new',cat:'sandals',name:'Pool Slide',price:45,colors:['Black','White'],tag:'Best seller'},
-  {id:'sl5',cond:'return',cat:'sandals',name:'Harbor Sport Sandal',price:70,colors:['White','Orange']},
-  {id:'sl6',cond:'leftover',cat:'sandals',name:'Tulum Woven Slide',price:80,sale:59,colors:['Multi']}
+  {id:'sn1',cond:'new',cat:'sneakers',name:'Volt Runner',price:14500,colors:['White','Orange'],tag:'Best seller'},
+  {id:'sn2',cond:'return',cat:'sneakers',name:'Court Classic',price:7500,colors:['White','Cream'],tag:'Best seller'},
+  {id:'sn4',cond:'new',cat:'sneakers',name:'Mesa Low Sneaker',price:13500,colors:['White','Tan'],tag:'Best seller'},
+  {id:'sn6',cond:'leftover',cat:'sneakers',name:'Flow Knit Slip-On',price:8500,sale:6500,colors:['Olive','Black'],tag:'New'},
+  {id:'bo1',cond:'new',cat:'boots',name:'Harlan Lace-Up Boot',price:21500,colors:['Black','Brown'],tag:'Best seller'},
+  {id:'bo2',cond:'return',cat:'boots',name:'Arlo Suede Chelsea',price:12000,colors:['Tan','Black'],tag:'Best seller'},
+  {id:'bo3',cond:'preloved',cat:'boots',name:'Ridge Trail Boot',price:8000,colors:['Olive','Brown']},
+  {id:'bo4',cond:'new',cat:'boots',name:'Wexford Brogue Boot',price:25000,colors:['Cognac'],tag:'Best seller'},
+  {id:'bo6',cond:'preloved',cat:'boots',name:'Ranger Work Boot',price:6000,sale:4500,colors:['Brown']},
+  {id:'lo1',cond:'new',cat:'loafers',name:'Milan Penny Loafer',price:16500,colors:['Black','Brown'],tag:'Best seller'},
+  {id:'lo2',cond:'new',cat:'loafers',name:'Velvet Smoking Slipper',price:17500,colors:['Black'],tag:'New'},
+  {id:'lo3',cond:'leftover',cat:'loafers',name:'Riviera Woven Loafer',price:11000,colors:['Black','Tan']},
+  {id:'lo4',cond:'new',cat:'loafers',name:'Siena Horsebit Loafer',price:18500,colors:['Cognac','Black'],tag:'Best seller'},
+  {id:'lo5',cond:'new',cat:'loafers',name:'Capri Suede Bit Loafer',price:18000,colors:['Tan'],tag:'New'},
+  {id:'lo6',cond:'return',cat:'loafers',name:'Hudson Penny Loafer',price:10000,colors:['Brown','Black']},
+  {id:'lo7',cond:'preloved',cat:'loafers',name:'Soho Suede Driver',price:2500,sale:1500,colors:['Tan','Navy']},
+  {id:'dr1',cond:'new',cat:'dress',name:'Kingsley Oxford',price:20500,colors:['Cognac','Black'],tag:'Best seller'},
+  {id:'dr2',cond:'return',cat:'dress',name:'Marlow Derby',price:10500,colors:['Navy','Black']},
+  {id:'dr3',cond:'new',cat:'dress',name:'Ashford Wingtip',price:22500,colors:['Brown'],tag:'New'},
+  {id:'dr4',cond:'preloved',cat:'dress',name:'Belmont Wingtip Oxford',price:7500,colors:['Tan','Brown']},
+  {id:'dr5',cond:'leftover',cat:'dress',name:'Carter Cap-Toe',price:14000,colors:['Brown','Black']},
+  {id:'dr6',cond:'preloved',cat:'dress',name:'Ellis Plain-Toe Derby',price:5500,sale:4000,colors:['Brown']},
+  {id:'dr7',cond:'leftover',cat:'dress',name:'Preston Derby',price:13000,colors:['Cognac','Brown']},
+  {id:'sl1',cond:'new',cat:'sandals',name:'Coast Strap Slide',price:7500,colors:['Black'],tag:'New'},
+  {id:'sl3',cond:'new',cat:'sandals',name:'Pool Slide',price:6000,colors:['Black','White'],tag:'Best seller'},
+  {id:'sl5',cond:'return',cat:'sandals',name:'Harbor Sport Sandal',price:3000,colors:['White','Orange']},
+  {id:'sl6',cond:'leftover',cat:'sandals',name:'Tulum Woven Slide',price:5500,sale:4000,colors:['Multi']}
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const SIZES = ['7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12','13'];
@@ -60,15 +60,15 @@ for (const c in COND) EDITS[COND[c].key] = {name:COND[c].name, blurb:COND[c].blu
 for (const k in CATS) EDITS[k] = {name:CATS[k].name, blurb:CATS[k].blurb, f:p=>p.cat===k};
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
-const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
-const money2 = n => '$' + n.toFixed(2);
+const money = n => 'PKR\u00a0' + Math.round(n).toLocaleString('en-US');
 const img = p => `img/${p.id}.jpg`;
+const FREE = 15000, SHIP = 300, EXPRESS = 700; // delivery: free from FREE upwards
 const cost = p => p.sale || p.price;
 const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-let cart = store.get('shoelo-cart', []).filter(l => byId[l.id]);
+let cart = store.get('shoelo-cart-pkr', []).filter(l => byId[l.id]);
 let wish = store.get('shoelo-wish', []).filter(id => byId[id]);
 const soldOut = (p, s) => (p.id.charCodeAt(2) + SIZES.indexOf(s) * 7) % 11 === 0;
 const icon = {
@@ -86,15 +86,12 @@ function priceHTML(p){
 }
 function card(p){
   const on = wish.includes(p.id);
-  const sizes = SIZES.filter(s => !soldOut(p, s) && s % 1 === 0).slice(0, 5);
   return `<article class="card">
-    <a class="card-img" href="#p-${p.id}" tabindex="-1"><span class="badges">${condBadge(p.cond)}${p.sale ? `<span class="cond off">-${Math.round((1 - p.sale / p.price) * 100)}%</span>` : ''}</span><img src="${img(p)}" alt="${p.name}" loading="lazy"></a>
+    <a class="card-img" href="#p-${p.id}" tabindex="-1"><span class="badges">${condBadge(p.cond)}${p.sale ? `<span class="cond off">${Math.round((1 - p.sale / p.price) * 100)}% off</span>` : ''}</span><img src="${img(p)}" alt="${p.name}" loading="lazy"></a>
     <button class="heart ${on ? 'on' : ''}" data-wish="${p.id}" aria-label="${on ? 'Remove from' : 'Add to'} wishlist" aria-pressed="${on}">${icon.heart}</button>
     <div class="card-info">
-      <span class="cat-name">${CATS[p.cat].name}</span>
       <a href="#p-${p.id}"><h3>${p.name}</h3></a>
-      <div class="chips-size" aria-label="Sizes in stock">${sizes.map(s => `<span>US ${s}</span>`).join('')}</div>
-      <div class="card-foot"><div class="price">${priceHTML(p)}</div><button class="quick" data-quick="${p.id}" aria-label="Add ${p.name}, size 10, to your bag" title="Add size 10 to bag">+</button></div>
+      <div class="card-foot"><div class="price">${priceHTML(p)}</div><button class="quick" data-quick="${p.id}" aria-label="Add ${p.name}, size 10, to your bag" title="Add size 10 to bag">Add+</button></div>
     </div>
   </article>`;
 }
@@ -110,41 +107,43 @@ function drawDrops(){
   $('dropsAll').href = '#shop-' + (homeCond ? COND[homeCond].key : 'all');
 }
 function renderHome(){
-  const catTiles = [['sneakers','sn1'],['boots','bo1'],['loafers','lo5'],['dress','dr3'],['sandals','sl1']]
-    .map(([k, i]) => `<a class="cat" href="#shop-${k}"><img src="img/${i}.jpg" alt="" loading="lazy"><b>${CATS[k].name}</b><span>${P.filter(p => p.cat === k).length} styles</span></a>`).join('');
-  const strip = Object.keys(CATS).map(k => `<a href="#shop-${k}">${CATS[k].name}</a>`).join('') + Object.values(COND).map(c => `<a href="#shop-${c.key}">${c.name}</a>`).join('');
+  const strip = Object.values(COND).map(c => `<a href="#shop-${c.key}">${c.name}</a>`).join('') + Object.keys(CATS).map(k => `<a href="#shop-${k}">${CATS[k].name}</a>`).join('') + '<a href="#auctions">Live auctions</a>';
+  const from = c => money(Math.min(...P.filter(p => p.cond === c).map(cost)));
+  /* photo and words for each box in "Know your kicks" */
+  const BOX = [
+    ['new', 'bo1', '50% 66%', 'Deadstock', 'Unworn and in the original box, with every tag still on.'],
+    ['leftover', 'dr7', '18% 50%', 'New, no box', 'Extra pairs from the factory run. Never worn, just missing the box.'],
+    ['return', 'lo6', '50% 62%', 'Like new', 'Sent back to a shop after little or no wear, then cleaned and inspected.'],
+    ['preloved', 'home/worn', '50% 40%', 'Gently used', 'Worn but well kept. Cleaned, checked and graded before it goes on sale.']
+  ];
   const range = c => { const v = P.filter(p => p.cond === c).map(cost); return `${money(Math.min(...v))} to ${money(Math.max(...v))}`; };
+  const boxes = BOX.map(([k, i, pos, title, text]) => `<a href="#shop-${COND[k].key}"><div class="pic"><img src="img/${i}.jpg" alt="" style="object-position:${pos}"></div><div class="box-info"><span class="cond">${COND[k].name}</span><h3>${title}</h3><p>${text}</p><b>${range(k)}</b></div></a>`).join('');
+  const tiles = [['loafers','home/loafers','50% 70%'],['boots','home/boots','50% 85%'],['sneakers','home/sneakers','92% 100%'],['dress','home/dress','30% 100%'],['sandals','sl1','50% 50%']]
+    .map(([k, i, pos], n) => `<a class="tile ${n < 2 ? 'big' : ''}" href="#shop-${k}"><img src="img/${i}.jpg" alt="" loading="lazy" style="object-position:${pos}"><b>Shop ${CATS[k].name}</b></a>`).join('');
   $('view-home').innerHTML = `
   ${Hero.html()}
 
   <div class="strip"><div class="run"><div>${strip}</div><div aria-hidden="true" inert>${strip}</div></div></div>
 
+  <div class="sec tight"><div class="sec-head"><div><h2>Know your kicks</h2><p>Four conditions, so there is a pair for every budget.</p></div></div><div class="boxes">${boxes}</div></div>
+
   <div id="homeAuctions">${Auctions.homeHTML()}</div>
 
-  <div class="sec">
-    <div class="sec-head"><div><h2>Shop by <em>category</em></h2><p>Five kinds of shoe, for work, weekends and everything between.</p></div><a class="see-all" href="#shop-all">View all</a></div>
-    <div class="cats">${catTiles}</div>
-  </div>
+  <div class="sec"><h2 class="sr">Shop by category</h2><div class="tiles">${tiles}</div></div>
+
+  <div class="banner"><img src="img/home/street.jpg" alt="" loading="lazy"><div><h2>Worn in,<br>not worn out</h2><p>Pre-loved pairs, cleaned and checked by hand, from ${from('preloved')}.</p><a class="btn light" href="#shop-preloved">Shop pre-loved</a></div></div>
 
   <div class="sec">
-    <div class="sec-head"><div><h2>Fresh <em>drops</em></h2><p>Just landed. Pick a condition to see only those pairs.</p></div><a class="see-all" id="dropsAll" href="#shop-all">View all</a></div>
+    <div class="sec-head"><h2>New arrivals</h2><a class="see-all" id="dropsAll" href="#shop-all">View all</a></div>
     ${pills(homeCond)}
     <div class="grid" id="drops"></div>
   </div>
 
-  <div class="why"><div class="sec">
-    <div class="sec-head"><h2>Why <em>Shoelo?</em></h2></div>
-    <div class="why-grid">
-      <div><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6M8 10.5l2 2 3.2-3.6"/></svg><h3>Every pair checked</h3><p>We look over each pair and tell you its condition before it goes on sale.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="m14 4 6 6M12 6l6 6M10 8l6 6 2-2-6-6zM12.500 11.500 4 20M13 21h8"/></svg><h3>Fair auctions</h3><p>A late bid adds time to the clock, so nobody can snatch a pair in the last second.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/></svg><h3>Free shipping</h3><p>On orders over $150. Standard delivery takes 3 to 5 business days.</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200"/><path d="M4 4v5h5"/></svg><h3>Easy returns</h3><p>Send unworn pairs back within 30 days for free.</p></div>
-    </div>
-  </div></div>
-
-  <div class="sec">
-    <div class="sec-head"><div><h2>Know your <em>pair</em></h2><p>Every shoe is sold in one of four conditions.</p></div></div>
-    <div class="guide">${Object.entries(COND).map(([k, c]) => `<a href="#shop-${c.key}">${condBadge(k)}<h3>${c.title}</h3><p>${c.blurb}</p><b>${range(k)}</b></a>`).join('')}</div>
+  <div class="perks">
+    <div><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6M8 10.5l2 2 3.2-3.6"/></svg><h3>Every pair checked</h3><p>We look over each pair and tell you its condition before it goes on sale.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="m14 4 6 6M12 6l6 6M10 8l6 6 2-2-6-6zM12.500 11.500 4 20M13 21h8"/></svg><h3>Fair auctions</h3><p>A late bid adds time to the clock, so nobody can snatch a pair in the last second.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/></svg><h3>Free shipping</h3><p>On orders over ${money(FREE)}. Standard delivery takes 3 to 5 business days.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200"/><path d="M4 4v5h5"/></svg><h3>Easy returns</h3><p>Send unworn pairs back within 30 days for free.</p></div>
   </div>`;
   drawDrops();
   $('view-home').querySelector('.pills').onclick = ev => { const b = ev.target.closest('.pill'); if (!b) return; homeCond = b.dataset.cond; markPill(b.parentElement, homeCond); drawDrops(); };
@@ -173,7 +172,7 @@ function renderShop(key){
       <fieldset><legend>Size (US)</legend><div class="sizes">${SIZES.map(s => `<button type="button" data-f="sizes" value="${s}" aria-pressed="false">${s}</button>`).join('')}</div></fieldset>
       <fieldset><legend>Colour</legend><div class="dots">${colors.map(c => `<button type="button" data-f="colors" value="${c}" title="${c}" aria-label="${c}" aria-pressed="false" style="background:${COLORS[c]}"></button>`).join('')}</div></fieldset>
       <fieldset><legend>Price</legend>
-        ${[['','Any price'],['0-100','Under $100'],['100-150','$100 to $150'],['150-999','$150 and up']].map(([v, l]) => `<label><input type="radio" name="price" data-f="price" value="${v}" ${v === '' ? 'checked' : ''}> ${l}</label>`).join('')}
+        ${[['','Any price'],['0-8000',`Under ${money(8000)}`],['8000-16000',`${money(8000)} to ${money(16000)}`],['16000-999999',`${money(16000)} and up`]].map(([v, l]) => `<label><input type="radio" name="price" data-f="price" value="${v}" ${v === '' ? 'checked' : ''}> ${l}</label>`).join('')}
       </fieldset>
       <button class="clear" id="clearF" type="button">Clear all filters</button>
     </aside>
@@ -263,12 +262,12 @@ function renderProduct(id){
         <button class="btn" id="addBtn" type="button">Add to bag, ${money(cost(p))}</button>
         <button class="heart ${on ? 'on' : ''}" data-wish="${p.id}" aria-label="${on ? 'Remove from' : 'Add to'} wishlist" aria-pressed="${on}">${icon.heart}</button>
       </div>
-      <div class="ship-note"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Free shipping over $150 and free 30-day returns</div>
+      <div class="ship-note"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Free shipping over ${money(FREE)} and free 30-day returns</div>
       <div class="acc">
         <details open><summary>Details</summary><p>${detail(p)}</p></details>
         <details><summary>Materials and care</summary><ul><li>Upper: ${p.cat === 'sneakers' ? 'leather and textile' : p.cat === 'sandals' ? 'moulded rubber and synthetic' : 'full-grain leather or suede'}</li><li>Lining: ${p.cat === 'sandals' ? 'none' : 'leather'}</li><li>Sole: ${p.cat === 'dress' ? 'leather with rubber heel cap' : 'rubber'}</li><li>Wipe clean; use a suede brush on suede.</li></ul></details>
         <details id="sizeDetails"><summary>Size and fit</summary><p>True to size. Between sizes? Go half a size down in loafers and half a size up in boots.</p></details>
-        <details><summary>Shipping and returns</summary><p>Standard shipping is free over $150 and takes 3 to 5 business days. Express takes 1 to 2. Return unworn pairs within 30 days for free.</p></details>
+        <details><summary>Shipping and returns</summary><p>Standard shipping is free over ${money(FREE)} and takes 3 to 5 business days. Express takes 1 to 2. Return unworn pairs within 30 days for free.</p></details>
       </div>
     </div>
   </div>
@@ -325,7 +324,6 @@ function toggleWish(id){
 }
 
 /* ---------- cart ---------- */
-const FREE = 150;
 const lineCost = l => l.price ?? cost(byId[l.id]); // auction wins keep their winning price
 const sub = () => cart.reduce((s, l) => s + lineCost(l) * l.qty, 0);
 const qtyTotal = () => cart.reduce((s, l) => s + l.qty, 0);
@@ -335,7 +333,7 @@ function addToCart(id, size, color){
   saveCart();
   toast(`${byId[id].name}, size ${size}, added to your bag`);
 }
-function saveCart(){ store.set('shoelo-cart', cart); counts(); drawCart(); if (location.hash === '#checkout') drawSummary(); }
+function saveCart(){ store.set('shoelo-cart-pkr', cart); counts(); drawCart(); if (location.hash === '#checkout') drawSummary(); }
 function counts(){
   const c = qtyTotal(), w = wish.length;
   $('cartCount').textContent = c; $('cartCount').hidden = !c;
@@ -349,20 +347,20 @@ function lineHTML(l, i, compact){
       <h4>${p.name}</h4><small>${l.auc ? 'Auction win · ' : ''}${l.color} · Size ${l.size}${compact ? ' · Qty ' + l.qty : ''}</small>
       ${compact ? '' : `<div class="line-row">
         ${l.auc ? '<span></span>' : `<div class="qty"><button data-q="${i}" data-d="-1" aria-label="Decrease quantity">&minus;</button><span>${l.qty}</span><button data-q="${i}" data-d="1" aria-label="Increase quantity">+</button></div>`}
-        <b>${money2(lineCost(l) * l.qty)}</b></div>
+        <b>${money(lineCost(l) * l.qty)}</b></div>
         <button class="rm" data-rm="${i}">Remove</button>`}
     </div>
-    ${compact ? `<b>${money2(lineCost(l) * l.qty)}</b>` : ''}
+    ${compact ? `<b>${money(lineCost(l) * l.qty)}</b>` : ''}
   </div>`;
 }
 function drawCart(){
   const s = sub(), n = qtyTotal();
   $('cartItemsLabel').textContent = n ? `(${n})` : '';
   $('shipBar').innerHTML = s >= FREE ? `<b>You've unlocked free shipping.</b><div class="meter"><i style="width:100%"></i></div>` :
-    `You're <b>${money2(FREE - s)}</b> away from free shipping<div class="meter"><i style="width:${Math.min(100, s / FREE * 100)}%"></i></div>`;
+    `You're <b>${money(FREE - s)}</b> away from free shipping<div class="meter"><i style="width:${Math.min(100, s / FREE * 100)}%"></i></div>`;
   $('cartBody').innerHTML = cart.length ? cart.map((l, i) => lineHTML(l, i)).join('') :
     `<div class="drawer-empty"><p>Your bag is empty.</p><a class="btn" href="#shop-new" data-close>Shop new arrivals</a></div>`;
-  $('cartFoot').innerHTML = cart.length ? `<div class="tot"><span>Subtotal</span><span>${money2(s)}</span></div><p>Shipping and taxes are worked out at checkout.</p><a class="btn block" href="#checkout" data-close>Checkout</a>` : '';
+  $('cartFoot').innerHTML = cart.length ? `<div class="tot"><span>Subtotal</span><span>${money(s)}</span></div><p>Shipping is worked out at checkout.</p><a class="btn block" href="#checkout" data-close>Checkout</a>` : '';
 }
 $('cartBody').addEventListener('click', ev => {
   const q = ev.target.closest('[data-q]'), r = ev.target.closest('[data-rm]');
@@ -417,17 +415,17 @@ document.addEventListener('click', ev => {
 });
 
 /* ---------- checkout ---------- */
-function shipCost(){ return $('shipExp').checked ? 18 : sub() >= FREE ? 0 : 8; }
+function shipCost(){ return $('shipExp').checked ? EXPRESS : sub() >= FREE ? 0 : SHIP; }
 function drawSummary(){
-  const s = sub(), sh = shipCost(), tax = Math.round(s * 0.08 * 100) / 100;
-  $('shipStdPrice').textContent = s >= FREE ? 'Free' : '$8.00';
+  const s = sub(), sh = shipCost();
+  $('shipStdPrice').textContent = s >= FREE ? 'Free' : money(SHIP);
+  $('shipExpPrice').textContent = money(EXPRESS);
   $('coSummary').innerHTML = `<h2>Order summary</h2>
     ${cart.length ? cart.map((l, i) => lineHTML(l, i, true)).join('') : '<p>Your bag is empty. <a href="#shop-all">Keep shopping</a></p>'}
     <div style="margin-top:12px">
-    <div class="sum-row"><span>Subtotal</span><span>${money2(s)}</span></div>
-    <div class="sum-row"><span>Shipping</span><span>${sh ? money2(sh) : 'Free'}</span></div>
-    <div class="sum-row"><span>Estimated tax (8%)</span><span>${money2(tax)}</span></div>
-    <div class="sum-row big"><span>Total</span><span>${money2(s + sh + tax)}</span></div></div>`;
+    <div class="sum-row"><span>Subtotal</span><span>${money(s)}</span></div>
+    <div class="sum-row"><span>Shipping</span><span>${sh ? money(sh) : 'Free'}</span></div>
+    <div class="sum-row big"><span>Total</span><span>${money(s + sh)}</span></div></div>`;
   $('checkoutForm').querySelector('button[type=submit]').disabled = !cart.length;
 }
 $('shipStd').onchange = $('shipExp').onchange = drawSummary;

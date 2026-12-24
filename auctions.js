@@ -3,19 +3,19 @@
 const Auctions = (() => {
   const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR, SNIPE = 2 * MIN;
   const LIST = [
-    {id:'a1', cond:'new', p:'bo4', size:'10', color:'Cognac', note:'Hand-burnished sample pair, 1 of 1', start:-DAY, end:42 * MIN, step:5, reserve:150, buyNow:240,
-      bids:[['M***n',130,6],['J***e',125,14],['P***a',115,31],['M***n',100,58],['L***s',90,140]]},
-    {id:'a2', cond:'preloved', p:'lo2', size:'9.5', color:'Black', note:'Runway sample, worn once', start:-DAY, end:5 * HOUR, step:5, buyNow:160,
-      bids:[['L***s',80,22],['P***a',70,75],['J***e',60,190]]},
-    {id:'a3', cond:'new', p:'sn1', size:'11', color:'Orange', note:'Unreleased colourway', start:-DAY, end:2 * DAY, step:5,
-      bids:[['J***e',65,48],['M***n',60,260]]},
-    {id:'a4', cond:'leftover', p:'dr3', size:'10.5', color:'Brown', note:'Last pair of the season', start:-HOUR, end:3 * DAY, step:10, opening:100, bids:[]},
-    {id:'a5', cond:'new', p:'lo4', size:'9', color:'Cognac', note:'Numbered pair, 12 of 50', start:DAY, end:4 * DAY, step:5, opening:85, bids:[]},
-    {id:'a6', cond:'return', p:'bo1', size:'11', color:'Black', note:'Archive pair', start:-3 * DAY, end:-20 * MIN, step:5,
-      bids:[['P***a',115,24],['L***s',110,29],['P***a',95,300]]}
+    {id:'a1', cond:'new', p:'bo4', size:'10', color:'Cognac', note:'Hand-burnished sample pair, 1 of 1', start:-DAY, end:42 * MIN, step:500, reserve:16500, buyNow:23000,
+      bids:[['M***n',14000,6],['J***e',13500,14],['P***a',12500,31],['M***n',11000,58],['L***s',10000,140]]},
+    {id:'a2', cond:'preloved', p:'lo2', size:'9.5', color:'Black', note:'Runway sample, worn once', start:-DAY, end:5 * HOUR, step:250, buyNow:8000,
+      bids:[['L***s',5000,22],['P***a',4500,75],['J***e',4000,190]]},
+    {id:'a3', cond:'new', p:'sn1', size:'11', color:'Orange', note:'Unreleased colourway', start:-DAY, end:2 * DAY, step:500,
+      bids:[['J***e',8000,48],['M***n',7500,260]]},
+    {id:'a4', cond:'leftover', p:'dr3', size:'10.5', color:'Brown', note:'Last pair of the season', start:-HOUR, end:3 * DAY, step:500, opening:8000, bids:[]},
+    {id:'a5', cond:'new', p:'lo4', size:'9', color:'Cognac', note:'Numbered pair, 12 of 50', start:DAY, end:4 * DAY, step:500, opening:9000, bids:[]},
+    {id:'a6', cond:'return', p:'bo1', size:'11', color:'Black', note:'Archive pair', start:-3 * DAY, end:-20 * MIN, step:500,
+      bids:[['P***a',9500,24],['L***s',9000,29],['P***a',8000,300]]}
   ];
   const byAuc = Object.fromEntries(LIST.map(a => [a.id, a]));
-  const KEY = 'shoelo-auctions';
+  const KEY = 'shoelo-auctions-pkr';
   const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
   const S = load() || {t0:Date.now(), a:{}};
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -85,7 +85,7 @@ const Auctions = (() => {
 
   function homeHTML(){
     const l = pick('live').slice(0, 4);
-    return l.length ? `<div class="sec"><div class="sec-head"><div><h2>Live <em>auctions</em></h2><p>One-off pairs. Beat the top bid before the clock runs out.</p></div><a class="see-all" href="#auctions">See all auctions</a></div>${grid(l)}</div>` : '';
+    return l.length ? `<div class="sec"><div class="promo"><div><h2>Live auctions</h2><p>One-off pairs. Beat the top bid before the clock runs out.</p></div><a class="btn outline" href="#auctions">See all auctions</a></div>${grid(l)}</div>` : '';
   }
   /* for the 3D hero */
   const liveCount = () => pick('live').length;
@@ -114,7 +114,7 @@ const Auctions = (() => {
         <div class="g"><img src="${img(p)}" alt="${p.name}, detail of the sole" style="transform:scale(1.7);object-position:70% 75%"></div>
         <div class="specs"><div><small>Size (US / UK / EU)</small><b>${a.size} / ${UK(a.size)} / ${EU[a.size]}</b></div><div><small>Condition</small><b>${COND[a.cond].name}</b></div><div><small>Colour</small><b>${a.color}</b></div><div><small>Pairs available</small><b>1</b></div></div>
       </div>
-      <div class="buy box bid-box">
+      <div class="buy bid-box">
         <div class="crumbs"><a href="#auctions">Auctions</a> / ${CATS[p.cat].name}</div>
         <span class="state" id="aState"></span>
         <h1>${p.name}</h1>
@@ -129,14 +129,14 @@ const Auctions = (() => {
         <div class="tabs" role="tablist"><button type="button" role="tab" id="tabBid" aria-controls="bidForm" aria-selected="true">Bid now</button><button type="button" role="tab" id="tabBuy" aria-controls="buyPane" aria-selected="false">${a.buyNow ? 'Buy or offer' : 'Make an offer'}</button></div>
         <form id="bidForm" class="bid-form" role="tabpanel" aria-labelledby="tabBid" novalidate>
           <label for="bidAmount">Your bid (minimum <span id="aMin"></span>)</label>
-          <div class="bid-row"><span class="cur">$</span><input id="bidAmount" type="number" inputmode="numeric" step="1"><button class="btn" type="submit">Place bid</button></div>
+          <div class="bid-row"><span class="cur">PKR</span><input id="bidAmount" type="number" inputmode="numeric" step="1"><button class="btn" type="submit">Place bid</button></div>
           <div class="quick-bids" id="quickBids"></div>
         </form>
         <div id="buyPane" role="tabpanel" aria-labelledby="tabBuy" hidden>
           ${a.buyNow ? `<div class="buy-now"><div><span>Buy now, ends the auction</span><b>${money(a.buyNow)}</b></div><button class="btn block" type="button" id="buyNow">Buy now for ${money(a.buyNow)}</button></div>` : ''}
           <form class="offer" id="offerForm" novalidate>
             <label for="offerAmt">${a.buyNow ? 'Or send' : 'Send'} the seller an offer</label>
-            <div class="bid-row"><span class="cur">$</span><input id="offerAmt" type="number" inputmode="numeric" step="1"><button class="btn" type="submit">Send offer</button></div>
+            <div class="bid-row"><span class="cur">PKR</span><input id="offerAmt" type="number" inputmode="numeric" step="1"><button class="btn" type="submit">Send offer</button></div>
           </form>
         </div>
         </div>
@@ -162,7 +162,7 @@ const Auctions = (() => {
       if (state(a) !== 'live') { draw(a); return; }
       if (!(v > current(a))) { say(`Offers need to be higher than the current bid of ${money(current(a))}.`, true); return; }
       if (a.buyNow && v >= a.buyNow) { say(`You can buy it right away for ${money(a.buyNow)}.`, true); return; }
-      if (v > 9999) { say('That looks too high. Please check the amount.', true); return; }
+      if (v > 500000) { say('That looks too high. Please check the amount.', true); return; }
       ev.target.reset(); say(`Offer of ${money(v)} sent to the seller. (Demo, nothing was sent.)`);
     };
     $('bidForm').onsubmit = ev => { ev.preventDefault(); bid(a, $('bidAmount').value); };
@@ -193,7 +193,7 @@ const Auctions = (() => {
     if (!raw || !Number.isFinite(amt)) return say('Please enter an amount.', true);
     if (amt < min) return say(`Your bid must be at least ${money(min)}.`, true);
     if (a.buyNow && amt >= a.buyNow) return say(`You can buy it right away for ${money(a.buyNow)} on the other tab.`, true);
-    if (amt > 9999) return say('That looks too high. Please check the amount.', true);
+    if (amt > 500000) return say('That looks too high. Please check the amount.', true);
     const extended = addBid(a, 'You', amt);
     say(extended ? 'Bid placed. The clock was extended by up to 2 minutes.' : 'Bid placed.');
     draw(a); rival(a);

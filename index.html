@@ -6,21 +6,21 @@
 <title>Shoelo men's shoes</title>
 <meta name="description" content="Shoelo, a demo men's shoe store: brand new, pre-loved, factory leftover and store return pairs, plus live auctions.">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M22 11c0-3-2.500-4.500-6-4.500S10 8 10 11c0 6 12 4 12 10 0 3-2.500 4.500-6 4.500S10 24 10 21' fill='none' stroke='%23fff' stroke-width='4.500'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-<div class="ticker"><div class="run"><div><span>Live auctions: bid on one-off pairs</span><span>Free shipping on orders over $150</span><span>Brand new, pre-loved, leftovers and returns</span><span>Free returns within 30 days</span><span>New pairs every Friday</span></div><div aria-hidden="true"><span>Live auctions: bid on one-off pairs</span><span>Free shipping on orders over $150</span><span>Brand new, pre-loved, leftovers and returns</span><span>Free returns within 30 days</span><span>New pairs every Friday</span></div></div></div>
-
 <header class="top" id="top">
+  <div class="ticker"><div class="run"><div><span>Live auctions: bid on one-off pairs</span><span>Free shipping on orders over PKR 15,000</span><span>Brand new, pre-loved, leftovers and returns</span><span>Free returns within 30 days</span><span>New pairs every Friday</span></div><div aria-hidden="true"><span>Live auctions: bid on one-off pairs</span><span>Free shipping on orders over PKR 15,000</span><span>Brand new, pre-loved, leftovers and returns</span><span>Free returns within 30 days</span><span>New pairs every Friday</span></div></div></div>
   <div class="top-in">
     <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <a class="logo" href="#home" aria-label="Shoelo home">SHOE<span>LO</span></a>
+    <a class="logo" href="#home" aria-label="Shoelo home">Shoelo</a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#auctions" class="auction-link"><i class="live-dot"></i>Live auctions</a>
       <a href="#shop-new">New in</a>
@@ -33,7 +33,7 @@
     </nav>
     <div class="tools">
       <button class="search-btn" id="searchBtn" aria-label="Search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search shoes</span>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span>
       </button>
       <a class="icon-btn" href="#wishlist" aria-label="Wishlist">
         <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
@@ -76,8 +76,8 @@
           <input id="coAddr" autocomplete="address-line1" required>
           <div class="row3">
             <div><label for="coCity">City</label><input id="coCity" autocomplete="address-level2" required></div>
-            <div><label for="coState">State</label><input id="coState" autocomplete="address-level1"></div>
-            <div><label for="coZip">ZIP</label><input id="coZip" autocomplete="postal-code" required></div>
+            <div><label for="coState">Province</label><input id="coState" autocomplete="address-level1"></div>
+            <div><label for="coZip">Postal code</label><input id="coZip" autocomplete="postal-code" required></div>
           </div>
           <label for="coPhone">Phone</label>
           <input id="coPhone" type="tel" autocomplete="tel">
@@ -85,11 +85,11 @@
         <fieldset>
           <legend>Shipping method</legend>
           <label class="radio"><input type="radio" name="ship" id="shipStd" value="std" checked> <span>Standard, 3 to 5 business days</span> <b id="shipStdPrice">Free</b></label>
-          <label class="radio"><input type="radio" name="ship" id="shipExp" value="exp"> <span>Express, 1 to 2 business days</span> <b>$18.00</b></label>
+          <label class="radio"><input type="radio" name="ship" id="shipExp" value="exp"> <span>Express, 1 to 2 business days</span> <b id="shipExpPrice"></b></label>
         </fieldset>
         <fieldset>
           <legend>Payment</legend>
-          <p class="pay-note">The live store would take card, Apple Pay and Shop Pay here through the payment provider. This demo skips payment.</p>
+          <p class="pay-note">The live store would take payment here, for example by card, Easypaisa, JazzCash or cash on delivery. This demo skips payment.</p>
         </fieldset>
         <button class="btn block" type="submit">Place demo order</button>
         <p class="form-err" id="coErr" hidden>Please fill in the highlighted fields.</p>
@@ -121,7 +121,7 @@
 
 <footer class="foot band">
   <div class="foot-in">
-    <div><a class="logo" href="#home">SHOE<span>LO</span></a><p>Men's shoes in four conditions, from brand new to pre-loved, with live auctions for one-off pairs.</p></div>
+    <div><a class="logo" href="#home">Shoelo</a><p>Men's shoes in four conditions, from brand new to pre-loved, with live auctions for one-off pairs.</p></div>
     <div><h3>Shop</h3><a href="#auctions">Live auctions</a><a href="#shop-new">New in</a><a href="#shop-sneakers">Sneakers</a><a href="#shop-boots">Boots</a><a href="#shop-loafers">Loafers</a><a href="#shop-sale">Sale</a></div>
     <div><h3>Condition</h3><a href="#shop-brandnew">Brand new</a><a href="#shop-preloved">Pre-loved</a><a href="#shop-leftover">Factory leftover</a><a href="#shop-return">Store return</a></div>
     <div><h3>Help</h3><a href="#home">Shipping</a><a href="#home">Returns</a><a href="#home">Size guide</a><a href="#home">Track my order</a><a href="#home">Contact us</a></div>
@@ -152,8 +152,8 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="auctions.js?v=3"></script>
-<script src="hero.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="auctions.js?v=4"></script>
+<script src="hero.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
